@@ -44,11 +44,11 @@
       margin: 0 auto;
     }
 
-    /* Animações de entrada (Motion) */
+    /* Animações (Motion) */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
@@ -58,7 +58,7 @@
 
     @keyframes pulseGlow {
       0%, 100% {
-        box-shadow: 0 6px 24px rgba(6, 182, 212, 0.28);
+        box-shadow: 0 6px 22px rgba(6, 182, 212, 0.28);
       }
       50% {
         box-shadow: 0 8px 32px rgba(6, 182, 212, 0.52);
@@ -66,15 +66,14 @@
     }
 
     .motion-item {
-      opacity: 0;
-      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .delay-1 { animation-delay: 0.08s; }
-    .delay-2 { animation-delay: 0.16s; }
-    .delay-3 { animation-delay: 0.24s; }
-    .delay-4 { animation-delay: 0.32s; }
-    .delay-5 { animation-delay: 0.40s; }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.24s; }
+    .delay-5 { animation-delay: 0.30s; }
 
     /* Cabeçalho */
     header {
@@ -202,69 +201,6 @@
       gap: 12px;
     }
 
-    .btn-repertorio {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      width: 100%;
-      padding: 16px 20px;
-      background: linear-gradient(135deg, var(--surface) 0%, #0b161d 100%);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      color: var(--text-white);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.03em;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-repertorio::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.12), transparent);
-      transform: translateX(-100%);
-      transition: transform 0.5s ease;
-    }
-
-    .btn-repertorio:hover {
-      border-color: var(--petrol-bright);
-      background: var(--surface-hover);
-      transform: translateX(4px);
-      box-shadow: 0 6px 20px var(--petrol-glow);
-    }
-
-    .btn-repertorio:hover::after {
-      transform: translateX(100%);
-    }
-
-    .btn-repertorio:active {
-      transform: scale(0.98);
-    }
-
-    .btn-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(14, 116, 144, 0.22);
-      color: var(--petrol-bright);
-      flex-shrink: 0;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-repertorio:hover .btn-icon {
-      background: var(--petrol-bright);
-      color: var(--bg-black);
-    }
-
-    /* Botão Destacado: REPERTÓRIO PRÓXIMO SHOW */
     .btn-repertorio-destaque {
       display: flex;
       align-items: center;
@@ -324,6 +260,69 @@
       opacity: 0.85;
     }
 
+    .btn-repertorio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, var(--surface) 0%, #0b161d 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text-white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-repertorio::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.12), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn-repertorio:hover {
+      border-color: var(--petrol-bright);
+      background: var(--surface-hover);
+      transform: translateX(4px);
+      box-shadow: 0 6px 20px var(--petrol-glow);
+    }
+
+    .btn-repertorio:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn-repertorio:active {
+      transform: scale(0.98);
+    }
+
+    .btn-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(14, 116, 144, 0.22);
+      color: var(--petrol-bright);
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-repertorio:hover .btn-icon,
+    .btn-tool:hover .btn-icon {
+      background: var(--petrol-bright);
+      color: var(--bg-black);
+    }
+
     .btn-repertorio-destaque .btn-icon {
       background: rgba(4, 16, 20, 0.16);
       color: #041014;
@@ -334,7 +333,7 @@
       color: #67e8f9;
     }
 
-    /* Botões de Materiais & Estudo (Partituras/Cifras e Moises) */
+    /* Botões de Materiais e Estudo (Partituras/Cifras e Moises) */
     .tools-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -375,11 +374,6 @@
 
     .btn-tool:active {
       transform: scale(0.98);
-    }
-
-    .btn-tool:hover .btn-icon {
-      background: var(--petrol-bright);
-      color: var(--bg-black);
     }
 
     /* Galeria de Eventos (Google Fotos) */
@@ -470,38 +464,71 @@
       gap: 18px;
     }
 
-    .video-card {
+    .video-link-card {
+      display: block;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .video-card:hover {
-      border-color: var(--petrol);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    .video-link-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--petrol-bright);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 20px var(--petrol-glow);
     }
 
-    .video-wrapper {
+    .video-link-card:active {
+      transform: scale(0.98);
+    }
+
+    .video-stage {
       position: relative;
-      padding-bottom: 56.25%; /* Proporção 16:9 */
-      height: 0;
-      background: #000;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at center, rgba(14, 116, 144, 0.35) 0%, #070b0e 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
     }
 
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+    .play-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--highlight-bg);
+      color: #041014;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(6, 182, 212, 0.45);
+      transition: transform 0.25s ease;
+    }
+
+    .video-link-card:hover .play-circle {
+      transform: scale(1.1);
+    }
+
+    .video-stage-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      background: rgba(6, 8, 10, 0.65);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
     }
 
     .video-caption {
-      padding: 12px 16px;
-      font-size: 0.9rem;
+      padding: 14px 18px;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-white);
       display: flex;
@@ -513,8 +540,12 @@
     .video-caption span {
       color: var(--petrol-bright);
       font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     footer {
@@ -633,9 +664,8 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 3: MATERIAIS E ESTUDO -->
+    <!-- SEÇÃO 3: PARTITURAS, CIFRAS E MOISES -->
     <section class="motion-item delay-3">
-      <h2 class="section-title">Materiais & Estudo</h2>
       <div class="tools-grid">
         
         <!-- BOTÃO: PARTITURAS E CIFRAS (Substitua o # pelo link desejado) -->
@@ -666,7 +696,7 @@
         <a href="https://photos.app.goo.gl/beSire4iby7UAfRb7" target="_blank" rel="noopener noreferrer" class="album-card">
           <img 
             src="tuba.jpg" 
-            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='tuba.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='tuba.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='tuba.webp';}else if(this.dataset.t==3){this.dataset.t=4;this.src='tuba.JPG';}" 
+            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='tuba.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='tuba.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='tuba.webp';}else if(this.dataset.t==3){this.dataset.t=4;this.src='tuba.JPG';}else{this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%230e1318%22/></svg>';}" 
             alt="8 ANOS GI E BINA NO TUBA - NOVEMBRO DE 2026">
           <div class="album-overlay">
             <span class="album-tag">Google Fotos</span>
@@ -681,7 +711,7 @@
         <a href="https://photos.app.goo.gl/JoRDHrmRsVTXLU2P7" target="_blank" rel="noopener noreferrer" class="album-card">
           <img 
             src="role-fe.jpg" 
-            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='role-fe.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='role-fe.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='role-fe.webp';}else if(this.dataset.t==3){this.dataset.t=4;this.src='role-fe.JPG';}" 
+            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='role-fe.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='role-fe.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='role-fe.webp';}else if(this.dataset.t==3){this.dataset.t=4;this.src='role-fe.JPG';}else{this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%230e1318%22/></svg>';}" 
             alt="ROLÊ NO FÊ - NOVEMBRO DE 2026">
           <div class="album-overlay">
             <span class="album-tag">Google Fotos</span>
@@ -700,22 +730,23 @@
       <h2 class="section-title">Vídeos já produzidos</h2>
       <div class="video-list">
         
-        <!-- BLOCO DE VÍDEO VIMEO:
-             Substitua apenas o número 76979871 pelo ID do seu vídeo no Vimeo (ex: vimeo.com/SEU_NUMERO) -->
-        <div class="video-card">
-          <div class="video-wrapper">
-            <iframe 
-              src="https://player.vimeo.com/video/76979871?title=0&byline=0&portrait=0" 
-              allow="autoplay; fullscreen; picture-in-picture" 
-              allowfullscreen>
-            </iframe>
+        <!-- BLOCO DE VÍDEO VIMEO -->
+        <a href="https://vimeo.com/share/f9c4a60b-4b01-43a7-b676-568d67b64c71" target="_blank" rel="noopener noreferrer" class="video-link-card">
+          <div class="video-stage">
+            <div class="play-circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </div>
+            <span class="video-stage-hint">Toque para assistir no Vimeo</span>
           </div>
           <div class="video-caption">
             <!-- EDITE O TÍTULO DO VÍDEO ABAIXO -->
-            <div>Chester Paul — Sessão Ao Vivo</div>
-            <span>Vimeo</span>
+            <div>Chester Paul — Vídeo Produzido</div>
+            <span>
+              Vimeo
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </span>
           </div>
-        </div>
+        </a>
 
       </div>
     </section>
