@@ -6,7 +6,7 @@
   <title>Painel de controle Chester Paul</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-black: #06080a;
@@ -15,6 +15,8 @@
       --petrol: #0e7490;
       --petrol-bright: #06b6d4;
       --petrol-glow: rgba(6, 182, 212, 0.22);
+      --highlight-bg: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+      --highlight-glow: rgba(6, 182, 212, 0.42);
       --border: #1c2833;
       --text-white: #f8fafc;
       --text-muted: #94a3b8;
@@ -54,6 +56,15 @@
       }
     }
 
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 6px 24px rgba(6, 182, 212, 0.28);
+      }
+      50% {
+        box-shadow: 0 8px 32px rgba(6, 182, 212, 0.52);
+      }
+    }
+
     .motion-item {
       opacity: 0;
       animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -63,6 +74,7 @@
     .delay-2 { animation-delay: 0.16s; }
     .delay-3 { animation-delay: 0.24s; }
     .delay-4 { animation-delay: 0.32s; }
+    .delay-5 { animation-delay: 0.40s; }
 
     /* Cabeçalho */
     header {
@@ -248,6 +260,124 @@
     }
 
     .btn-repertorio:hover .btn-icon {
+      background: var(--petrol-bright);
+      color: var(--bg-black);
+    }
+
+    /* Botão Destacado: REPERTÓRIO PRÓXIMO SHOW */
+    .btn-repertorio-destaque {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 18px 20px;
+      background: var(--highlight-bg);
+      border: 1px solid #67e8f9;
+      border-radius: 14px;
+      color: #041014;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.03em;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+    .btn-repertorio-destaque::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+    }
+
+    .btn-repertorio-destaque:hover {
+      transform: translateY(-2px) scale(1.01);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 30px var(--highlight-glow);
+    }
+
+    .btn-repertorio-destaque:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn-repertorio-destaque:active {
+      transform: scale(0.98);
+    }
+
+    .btn-destaque-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .btn-destaque-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #062129;
+      opacity: 0.85;
+    }
+
+    .btn-repertorio-destaque .btn-icon {
+      background: rgba(4, 16, 20, 0.16);
+      color: #041014;
+    }
+
+    .btn-repertorio-destaque:hover .btn-icon {
+      background: #041014;
+      color: #67e8f9;
+    }
+
+    /* Botões de Materiais & Estudo (Partituras/Cifras e Moises) */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .tools-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-tool {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--petrol);
+      border-radius: 14px;
+      color: var(--text-white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-tool:hover {
+      border-color: var(--petrol-bright);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--petrol-glow);
+    }
+
+    .btn-tool:active {
+      transform: scale(0.98);
+    }
+
+    .btn-tool:hover .btn-icon {
       background: var(--petrol-bright);
       color: var(--bg-black);
     }
@@ -457,6 +587,17 @@
       <h2 class="section-title">Repertório</h2>
       <div class="repertorio-list">
         
+        <!-- BOTÃO DESTACADO: REPERTÓRIO PRÓXIMO SHOW -->
+        <a href="https://docs.google.com/spreadsheets/d/1u7whUR1Jy6t_Ow60BiTCV8I6sZC-JxohC3jCuKA7wIY/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-repertorio-destaque">
+          <div class="btn-destaque-content">
+            <span class="btn-destaque-tag">Setlist Ativo</span>
+            <span>REPERTÓRIO PRÓXIMO SHOW</span>
+          </div>
+          <span class="btn-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </span>
+        </a>
+
         <!-- BOTÃO 1: REPERTÓRIO PADRÃO - CLICHÊ -->
         <a href="https://docs.google.com/spreadsheets/d/1dj5hu27B2GFB0nGMdzDyZnzmeIkVkMSPz_WzZKp_Yc4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
           <span>REPERTÓRIO PADRÃO - CLICHÊ</span>
@@ -492,8 +633,32 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 3: GALERIA DE EVENTOS (GOOGLE FOTOS) -->
+    <!-- SEÇÃO 3: MATERIAIS E ESTUDO -->
     <section class="motion-item delay-3">
+      <h2 class="section-title">Materiais & Estudo</h2>
+      <div class="tools-grid">
+        
+        <!-- BOTÃO: PARTITURAS E CIFRAS (Substitua o # pelo link desejado) -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-tool">
+          <span>PARTITURAS E CIFRAS</span>
+          <span class="btn-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </span>
+        </a>
+
+        <!-- BOTÃO: PROJETOS NO MOISES (Substitua o # pelo link desejado) -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-tool">
+          <span>PROJETOS NO MOISES</span>
+          <span class="btn-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+          </span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: GALERIA DE EVENTOS (GOOGLE FOTOS) -->
+    <section class="motion-item delay-4">
       <h2 class="section-title">Galeria de eventos</h2>
       <div class="gallery-grid">
         
@@ -530,8 +695,8 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 4: VÍDEOS JÁ PRODUZIDOS (VIMEO) -->
-    <section class="motion-item delay-4">
+    <!-- SEÇÃO 5: VÍDEOS JÁ PRODUZIDOS (VIMEO) -->
+    <section class="motion-item delay-5">
       <h2 class="section-title">Vídeos já produzidos</h2>
       <div class="video-list">
         
