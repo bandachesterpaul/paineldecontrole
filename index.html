@@ -194,6 +194,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       width: 100%;
       padding: 16px 20px;
       background: linear-gradient(135deg, var(--surface) 0%, #0b161d 100%);
@@ -301,7 +302,7 @@
     .album-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(6, 8, 10, 0.92) 0%, rgba(6, 8, 10, 0.25) 60%, transparent 100%);
+      background: linear-gradient(to top, rgba(6, 8, 10, 0.94) 0%, rgba(6, 8, 10, 0.35) 62%, transparent 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -318,12 +319,18 @@
     }
 
     .album-title {
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       font-weight: 700;
+      line-height: 1.3;
       color: var(--text-white);
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .album-title svg {
+      flex-shrink: 0;
     }
 
     /* Vídeos já produzidos (Vimeo) */
@@ -450,32 +457,32 @@
       <h2 class="section-title">Repertório</h2>
       <div class="repertorio-list">
         
-        <!-- BOTÃO 1: Substitua o # pelo link desejado -->
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
+        <!-- BOTÃO 1: REPERTÓRIO PADRÃO - CLICHÊ -->
+        <a href="https://docs.google.com/spreadsheets/d/1dj5hu27B2GFB0nGMdzDyZnzmeIkVkMSPz_WzZKp_Yc4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
           <span>REPERTÓRIO PADRÃO - CLICHÊ</span>
           <span class="btn-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
           </span>
         </a>
 
-        <!-- BOTÃO 2: Substitua o # pelo link desejado -->
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
+        <!-- BOTÃO 2: REPERTÓRIO TRIBUTO -->
+        <a href="https://docs.google.com/spreadsheets/d/1rl5UqhVUVDzRtutmf0u6K-xehCCVMQXCzIJHA-KiZ_A/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
           <span>REPERTÓRIO TRIBUTO</span>
           <span class="btn-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
           </span>
         </a>
 
-        <!-- BOTÃO 3: Substitua o # pelo link desejado -->
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
+        <!-- BOTÃO 3: REPERTÓRIO AUTORAL -->
+        <a href="https://docs.google.com/spreadsheets/d/1YtOHbiHwCTPkCwqXwrh4EOQUGkEMXCHkvvAL01zvwZQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
           <span>REPERTÓRIO AUTORAL</span>
           <span class="btn-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
           </span>
         </a>
 
-        <!-- BOTÃO 4: Substitua o # pelo link desejado -->
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
+        <!-- BOTÃO 4: DESEJOS PARA O REPERTÓRIO -->
+        <a href="https://docs.google.com/spreadsheets/d/1rGdn5EAhHtQetthJxnXvlW6fUIDDCqE1aswAJ4wLRDs/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-repertorio">
           <span>DESEJOS PARA O REPERTÓRIO</span>
           <span class="btn-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -490,22 +497,35 @@
       <h2 class="section-title">Galeria de eventos</h2>
       <div class="gallery-grid">
         
-        <!-- BLOCO DE ÁLBUM 1:
-             1. Troque o href="#" pelo link do álbum do Google Fotos
-             2. Troque o src="..." pelo link da imagem de capa ou nome do arquivo enviado ao GitHub (ex: capa1.jpg) -->
-        <a href="#" target="_blank" rel="noopener noreferrer" class="album-card">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%230e1318'/><stop offset='50%' stop-color='%230e7490'/><stop offset='100%' stop-color='%2306080a'/></linearGradient></defs><rect width='800' height='500' fill='url(%23g)'/><circle cx='400' cy='210' r='44' fill='none' stroke='%2322d3ee' stroke-width='3' opacity='0.6'/><path d='M382 215 L395 200 L406 212 L416 203 L424 215 Z' fill='%2322d3ee' opacity='0.6'/></svg>" alt="Capa do Álbum Chester Paul">
+        <!-- ÁLBUM 1: 8 ANOS GI E BINA NO TUBA - NOVEMBRO DE 2026 -->
+        <a href="https://photos.app.goo.gl/beSire4iby7UAfRb7" target="_blank" rel="noopener noreferrer" class="album-card">
+          <img 
+            src="tuba.jpg" 
+            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='tuba.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='tuba.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='tuba.webp';}else if(this.dataset.t==3){this.dataset.t=4;this.src='tuba.JPG';}" 
+            alt="8 ANOS GI E BINA NO TUBA - NOVEMBRO DE 2026">
           <div class="album-overlay">
             <span class="album-tag">Google Fotos</span>
             <div class="album-title">
-              <!-- EDITE O NOME DO ÁLBUM ABAIXO -->
-              <span>Show Ao Vivo - Último Evento</span>
+              <span>8 ANOS GI E BINA NO TUBA - NOVEMBRO DE 2026</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
             </div>
           </div>
         </a>
 
-        <!-- Para adicionar mais álbuns no futuro, basta copiar e colar o bloco <a href="..." class="album-card">...</a> acima -->
+        <!-- ÁLBUM 2: ROLÊ NO FÊ - NOVEMBRO DE 2026 -->
+        <a href="https://photos.app.goo.gl/JoRDHrmRsVTXLU2P7" target="_blank" rel="noopener noreferrer" class="album-card">
+          <img 
+            src="role-fe.jpg" 
+            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='role-fe.jpeg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='role-fe.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='role-fe.webp';}else if(this.dataset.t==3){this.dataset.t=4;this.src='role-fe.JPG';}" 
+            alt="ROLÊ NO FÊ - NOVEMBRO DE 2026">
+          <div class="album-overlay">
+            <span class="album-tag">Google Fotos</span>
+            <div class="album-title">
+              <span>ROLÊ NO FÊ - NOVEMBRO DE 2026</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </div>
+          </div>
+        </a>
 
       </div>
     </section>
@@ -531,8 +551,6 @@
             <span>Vimeo</span>
           </div>
         </div>
-
-        <!-- Para adicionar mais vídeos no futuro, copie e cole todo o bloco <div class="video-card">...</div> acima -->
 
       </div>
     </section>
